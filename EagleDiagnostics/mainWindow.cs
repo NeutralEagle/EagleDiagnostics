@@ -633,11 +633,15 @@ namespace EagleDiagnostics
             {
                 comboConfigVersion.Items.AddRange(
                     [.. LoxoneConfigHelpers.FindInstallations(configDirectoryPath)]);
+                if (comboConfigVersion.Items.Count > 0)
+                    comboConfigVersion.SelectedIndex = comboConfigVersion.Items.Count - 1;
             }
             else
             {
                 comboConfigVersion.Items.AddRange(
                     [.. LoxoneConfigHelpers.FindInstallations("C:\\Program Files (x86)\\Loxone")]);
+                if (comboConfigVersion.Items.Count > 0)
+                    comboConfigVersion.SelectedIndex = comboConfigVersion.Items.Count - 1;
             }
         }
 
@@ -688,7 +692,7 @@ namespace EagleDiagnostics
                     new Progress<(int Current, int Total)>(p =>
                     {
                         downloadLabel.Text =
-                            $"Checking installed Config versions... {p.Current}/{p.Total}";
+                            $"Checking installed Config versions:\n {p.Current}/{p.Total}";
                     });
 
                 // Scan installed Config versions on a worker thread.
@@ -704,7 +708,7 @@ namespace EagleDiagnostics
 
                 labelLastVersion.Text = $"Last installed version: {max}";
 
-                downloadLabel.Text = "Checking for latest Config version...";
+                downloadLabel.Text = "Checking for latest Config version";
 
                 var latestRelease = await LoxoneConfigHelpers.GetLatestReleaseAsync(releaseType);
                 int ver = latestRelease.Version;
@@ -728,7 +732,7 @@ namespace EagleDiagnostics
                             versionString,
                             releaseType,
                             oneClickInstall,
-                            progressText => downloadLabelString = progressText);
+                            progressText => downloadLabelString = "\n" + progressText);
                         RescanConfigInstallations();
                     }
                     else

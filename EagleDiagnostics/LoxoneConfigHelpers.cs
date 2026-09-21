@@ -135,10 +135,10 @@ public static class LoxoneConfigHelpers
 
     private static async Task InstallAsync(string installerPath, string version, string releaseType, bool oneClickInstall)
     {
-        string folderName = $"{version} {GetReleaseSuffix(releaseType)}";
+        string folderName = $"LoxoneConfig {version} {GetReleaseSuffix(releaseType)}";
         string installPath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Loxone", folderName);
-        string startMenuName = $"Loxone Config {folderName}";
+        string startMenuName = $"LoxoneConfig";
         var arguments = new List<string>();
 
         if (oneClickInstall)

@@ -483,10 +483,10 @@
             downloadLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             downloadLabel.AutoSize = true;
             downloadLabel.ForeColor = SystemColors.ControlLightLight;
-            downloadLabel.Location = new Point(611, 342);
+            downloadLabel.Location = new Point(611, 327);
             downloadLabel.Name = "downloadLabel";
-            downloadLabel.Size = new Size(0, 15);
             downloadLabel.TabIndex = 10;
+            downloadLabel.Height = 30;
             // 
             // timer1
             // 
