@@ -147,7 +147,7 @@ namespace EagleDiagnostics
                     if (MyIni.Read("CheckForUpdates", "Misc") == "1")
                         checkForUpdatesToolStripMenuItem.Checked = true;
                     else checkForUpdatesToolStripMenuItem.Checked = false;
-                else checkForUpdatesToolStripMenuItem.Checked = false;
+                else checkForUpdatesToolStripMenuItem.Checked = true;
 
                 if (MyIni.KeyExists("OneClickConfigInstall", "Misc"))
                     if (MyIni.Read("OneClickConfigInstall", "Misc") == "1")
