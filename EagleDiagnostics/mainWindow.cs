@@ -20,7 +20,7 @@ namespace EagleDiagnostics
         readonly string configDirectoryPath = "";
         readonly List<string> languageList = ["BGR", "CAT", "CHS", "CSY", "DEU", "ENG", "ENU", "ESN", "FRA", "ITA", "HUN", "NLD", "NOR", "PLK", "PTG", "ROM", "RUS", "SKY", "THA", "TRK", "UKR", "VNM"];
 
-        #region Startup handling
+        #region Startup & Closing handling
         public MainWindow()
         {
             InitializeComponent();
@@ -28,15 +28,7 @@ namespace EagleDiagnostics
 
             OnLoadChecks(languageList);
         }
-        private static void OpenLatestReleasePage()
-        {
-            Process.Start(new ProcessStartInfo
-            {
-                FileName =
-                    "https://github.com/NeutralEagle/EagleDiagnostics/releases/latest",
-                UseShellExecute = true
-            });
-        }
+        
 
         private static async Task CheckForApplicationUpdateAsync(bool showUpToDateMessage)
         {
@@ -70,7 +62,7 @@ namespace EagleDiagnostics
 
                 if (result == DialogResult.Yes)
                 {
-                    OpenLatestReleasePage();
+                    AppInfo.OpenLatestReleasePage();
                 }
             }
             else if (showUpToDateMessage)
@@ -84,53 +76,7 @@ namespace EagleDiagnostics
             }
         }
 
-        private void MainWindow_FormClosing(Object sender, FormClosingEventArgs e)
-        {
-            if (Directory.Exists($"{appData}\\EagleDiagnostics"))
-            {
-                if (File.Exists($"{appData}\\EagleDiagnostics\\config.ini"))
-                    File.Delete($"{appData}\\EagleDiagnostics\\config.ini");
-            }
-            else
-                Directory.CreateDirectory($"{appData}\\EagleDiagnostics\\config.ini");
-
-
-            var MyIni = new IniFile($"{appData}\\EagleDiagnostics\\config.ini");
-
-
-            foreach (ToolStripMenuItem item in languageSelectToolStripMenuItem.DropDownItems
-                                                     .OfType<ToolStripMenuItem>())
-            {
-                if (item.Tag is string code)
-                    MyIni.Write(code, item.Checked ? "1" : "0", "LanguageList");
-            }
-
-
-            foreach (string item in comboConfigVersion.Items)
-            {
-                MyIni.Write(item, "1", "Versions");
-            }
-            if (comboConfigLanguage.SelectedItem != null)
-
-                MyIni.Write("DefaultLang", comboConfigLanguage.SelectedItem.ToString(), "Misc");
-
-            else
-                MyIni.Write("DefaultLang", "ENG", "Misc");
-            if (comboConfigVersion.SelectedItem != null)
-                MyIni.Write("DefaultVer", comboConfigVersion.SelectedItem.ToString(), "Misc");
-            if (checkBoxAppDebug.Checked)
-                MyIni.Write("DefaultDebugCheck", "1", "Misc");
-            else
-                MyIni.Write("DefaultDebugCheck", "0", "Misc");
-            if (comboReleaseType.SelectedItem != null)
-                MyIni.Write("ReleaseType", comboReleaseType.SelectedItem.ToString(), "Misc");
-            if (BackgroundImage != Resources.LoxBg)
-                MyIni.Write("Background", backgroundPath, "Misc");
-            else
-                MyIni.Write("Background", "LoxBg", "Misc");
-
-
-        }
+        
 
         private async void OnLoadChecks(List<string> languageList)
         {
@@ -197,6 +143,18 @@ namespace EagleDiagnostics
                     }
                 }
 
+                if (MyIni.KeyExists("CheckForUpdates", "Misc"))
+                    if (MyIni.Read("CheckForUpdates", "Misc") == "1")
+                        checkForUpdatesToolStripMenuItem.Checked = true;
+                    else checkForUpdatesToolStripMenuItem.Checked = false;
+                else checkForUpdatesToolStripMenuItem.Checked = false;
+
+                if (MyIni.KeyExists("OneClickConfigInstall", "Misc"))
+                    if (MyIni.Read("OneClickConfigInstall", "Misc") == "1")
+                        oneClickConfigInstallToolStripMenuItem.Checked = true;
+                    else oneClickConfigInstallToolStripMenuItem.Checked = false;
+                else oneClickConfigInstallToolStripMenuItem.Checked = false;
+
 
             }
             else
@@ -245,6 +203,60 @@ namespace EagleDiagnostics
             FillLangCombo(languageList);
             comboReleaseType.SelectedIndex = 0;
             comboConfigLanguage.SelectedIndex = 4;
+        }
+
+        private void MainWindow_FormClosing(Object sender, FormClosingEventArgs e)
+        {
+            if (Directory.Exists($"{appData}\\EagleDiagnostics"))
+            {
+                if (File.Exists($"{appData}\\EagleDiagnostics\\config.ini"))
+                    File.Delete($"{appData}\\EagleDiagnostics\\config.ini");
+            }
+            else
+                Directory.CreateDirectory($"{appData}\\EagleDiagnostics\\config.ini");
+
+
+            var MyIni = new IniFile($"{appData}\\EagleDiagnostics\\config.ini");
+
+
+            foreach (ToolStripMenuItem item in languageSelectToolStripMenuItem.DropDownItems
+                                                     .OfType<ToolStripMenuItem>())
+            {
+                if (item.Tag is string code)
+                    MyIni.Write(code, item.Checked ? "1" : "0", "LanguageList");
+            }
+
+
+            foreach (string item in comboConfigVersion.Items)
+            {
+                MyIni.Write(item, "1", "Versions");
+            }
+            if (comboConfigLanguage.SelectedItem != null)
+
+                MyIni.Write("DefaultLang", comboConfigLanguage.SelectedItem.ToString(), "Misc");
+
+            else
+                MyIni.Write("DefaultLang", "ENG", "Misc");
+            if (comboConfigVersion.SelectedItem != null)
+                MyIni.Write("DefaultVer", comboConfigVersion.SelectedItem.ToString(), "Misc");
+            if (checkBoxAppDebug.Checked)
+                MyIni.Write("DefaultDebugCheck", "1", "Misc");
+            else
+                MyIni.Write("DefaultDebugCheck", "0", "Misc");
+            if (comboReleaseType.SelectedItem != null)
+                MyIni.Write("ReleaseType", comboReleaseType.SelectedItem.ToString(), "Misc");
+            if (BackgroundImage != Resources.LoxBg)
+                MyIni.Write("Background", backgroundPath, "Misc");
+            else
+                MyIni.Write("Background", "LoxBg", "Misc");
+            if(checkForUpdatesToolStripMenuItem.Checked)
+                MyIni.Write("CheckForUpdates", "1", "Misc");
+            else
+                MyIni.Write("CheckForUpdates", "0", "Misc");
+            if(oneClickConfigInstallToolStripMenuItem.Checked)
+                MyIni.Write("OneClickConfigInstall", "1", "Misc");
+            else
+                MyIni.Write("OneClickConfigInstall", "0", "Misc");
         }
         #endregion
 
@@ -604,13 +616,7 @@ namespace EagleDiagnostics
 
         private void OpenGitHubPageToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            var url = "https://github.com/NeutralEagle/EagleDiagnostics";
-
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = url,
-                UseShellExecute = true
-            });
+            AppInfo.OpenLatestReleasePage();
         }
 
         private void DeflogParserToolStripMenuItem_Click(object sender, EventArgs e)

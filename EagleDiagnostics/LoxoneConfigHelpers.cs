@@ -45,7 +45,7 @@ public static class LoxoneConfigHelpers
     {
         var versions = new List<int>();
         bool hadError = false;
-        string[] installationList = installations.ToArray();
+        string[] installationList = [.. installations];
 
         for (int index = 0; index < installationList.Length; index++)
         {
@@ -79,12 +79,9 @@ public static class LoxoneConfigHelpers
         XmlDocument xmlDocument = new();
         xmlDocument.LoadXml(xmlString);
 
-        XmlAttributeCollection? attributes = xmlDocument
+        XmlAttributeCollection? attributes = (xmlDocument
             .SelectSingleNode($"/Miniserversoftware/{releaseType}")
-            ?.Attributes;
-        if (attributes is null)
-            throw new InvalidOperationException("The update feed does not contain the selected release type.");
-
+            ?.Attributes) ?? throw new InvalidOperationException("The update feed does not contain the selected release type.");
         string? versionString = attributes["Version"]?.Value;
         string? downloadUrl = attributes["Path"]?.Value;
         if (string.IsNullOrWhiteSpace(versionString) || string.IsNullOrWhiteSpace(downloadUrl))
@@ -153,11 +150,7 @@ public static class LoxoneConfigHelpers
             Arguments = string.Join(" ", arguments),
             UseShellExecute = true,
             Verb = "runas"
-        });
-
-        if (process is null)
-            throw new InvalidOperationException("Could not start Loxone Config installer.");
-
+        }) ?? throw new InvalidOperationException("Could not start Loxone Config installer.");
         await process.WaitForExitAsync();
         if (process.ExitCode != 0)
             throw new InvalidOperationException($"Loxone Config installer exited with code {process.ExitCode}.");
