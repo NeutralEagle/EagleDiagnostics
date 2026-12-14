@@ -27,7 +27,57 @@ namespace EagleDiagnostics
             configDirectoryPath = LoxoneConfigHelpers.FindRootDirectory();
 
             OnLoadChecks(languageList);
+            InitTrayIcon();
         }
+
+        #region Tray icon
+        private NotifyIcon? trayIcon;
+        private ContextMenuStrip? trayMenu;
+
+        private void InitTrayIcon()
+        {
+            trayMenu = new ContextMenuStrip();
+            trayMenu.Opening += (_, _) => BuildTrayMenu();
+            trayIcon = new NotifyIcon
+            {
+                Icon = Icon ?? System.Drawing.SystemIcons.Application,
+                Text = "Eagle Diagnostics",
+                ContextMenuStrip = trayMenu,
+                Visible = true
+            };
+            trayIcon.DoubleClick += (_, _) => ShowFromTray();
+            FormClosed += (_, _) =>
+            {
+                trayIcon.Visible = false;
+                trayIcon.Dispose();
+                trayMenu.Dispose();
+            };
+        }
+
+        private void BuildTrayMenu()
+        {
+            if (trayMenu == null) return;
+            trayMenu.Items.Clear();
+            foreach (string version in comboConfigVersion.Items.Cast<object>().Select(x => x.ToString()!))
+            {
+                string v = version;
+                trayMenu.Items.Add(v, null, (_, _) => LaunchConfig(v));
+            }
+            if (trayMenu.Items.Count == 0)
+                trayMenu.Items.Add(new ToolStripMenuItem("No Config installations found") { Enabled = false });
+            trayMenu.Items.Add(new ToolStripSeparator());
+            trayMenu.Items.Add("Show Eagle Diagnostics", null, (_, _) => ShowFromTray());
+            trayMenu.Items.Add("Exit", null, (_, _) => Close());
+        }
+
+        private void ShowFromTray()
+        {
+            Show();
+            if (WindowState == FormWindowState.Minimized)
+                WindowState = FormWindowState.Normal;
+            Activate();
+        }
+        #endregion
         
 
         private static async Task CheckForApplicationUpdateAsync(bool showUpToDateMessage)
@@ -624,6 +674,12 @@ namespace EagleDiagnostics
             Form a = new DeflogAnalyzerForm();
             a.Show();
         }
+
+        private void StatisticsEditorToolStripMenuItem_Click(object? sender, EventArgs e)
+        {
+            Form a = new EagleDiagnostics.StatisticsEditor.StatisticsEditorForm();
+            a.Show();
+        }
         #endregion
 
         #region Button handlers
@@ -653,9 +709,14 @@ namespace EagleDiagnostics
 
         private void ButtonConfigLaunch_Click(object sender, EventArgs e)
         {
+            LaunchConfig(comboConfigVersion.Text);
+        }
+
+        private void LaunchConfig(string version)
+        {
             try
             {
-                Process.Start($"{configDirectoryPath}\\{comboConfigVersion.Text}\\LoxoneConfig.exe", $"/Language={comboConfigLanguage.Text}");
+                Process.Start($"{configDirectoryPath}\\{version}\\LoxoneConfig.exe", $"/Language={comboConfigLanguage.Text}");
             }
             catch (Exception ex)
             {

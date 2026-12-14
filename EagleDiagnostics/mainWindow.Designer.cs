@@ -68,6 +68,7 @@
             eagleLoxMonitorToolStripMenuItem = new ToolStripMenuItem();
             wSSenderToolStripMenuItem = new ToolStripMenuItem();
             deflogParserToolStripMenuItem = new ToolStripMenuItem();
+            statisticsEditorToolStripMenuItem = new ToolStripMenuItem();
             helpToolStripMenuItem = new ToolStripMenuItem();
             aboutToolStripMenuItem = new ToolStripMenuItem();
             openGitHubPageToolStripMenuItem = new ToolStripMenuItem();
@@ -392,7 +393,7 @@
             // 
             // toolsToolStripMenuItem
             // 
-            toolsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { eagleLoxMonitorToolStripMenuItem, wSSenderToolStripMenuItem, deflogParserToolStripMenuItem });
+            toolsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { eagleLoxMonitorToolStripMenuItem, wSSenderToolStripMenuItem, deflogParserToolStripMenuItem, statisticsEditorToolStripMenuItem });
             toolsToolStripMenuItem.Name = "toolsToolStripMenuItem";
             toolsToolStripMenuItem.Size = new Size(47, 20);
             toolsToolStripMenuItem.Text = "Tools";
@@ -417,6 +418,13 @@
             deflogParserToolStripMenuItem.Size = new Size(163, 22);
             deflogParserToolStripMenuItem.Text = "DeflogParser";
             deflogParserToolStripMenuItem.Click += DeflogParserToolStripMenuItem_Click;
+            // 
+            // statisticsEditorToolStripMenuItem
+            // 
+            statisticsEditorToolStripMenuItem.Name = "statisticsEditorToolStripMenuItem";
+            statisticsEditorToolStripMenuItem.Size = new Size(163, 22);
+            statisticsEditorToolStripMenuItem.Text = "Statistics Editor";
+            statisticsEditorToolStripMenuItem.Click += StatisticsEditorToolStripMenuItem_Click;
             // 
             // helpToolStripMenuItem
             // 
@@ -586,6 +594,7 @@
         private ToolStripMenuItem wSSenderToolStripMenuItem;
         private ToolStripMenuItem openGitHubPageToolStripMenuItem;
         private ToolStripMenuItem deflogParserToolStripMenuItem;
+        private ToolStripMenuItem statisticsEditorToolStripMenuItem;
         private ToolStripMenuItem portugeseToolStripMenuItem;
         private ToolStripMenuItem ukrainianToolStripMenuItem;
         private ToolStripMenuItem taiwaneseToolStripMenuItem;

@@ -11,6 +11,7 @@ Its main purpose is to make multiple versions of **Loxone Config** easy to find,
 * Finds installed Loxone Config versions automatically.
 * Lists all detected versions so you can launch the one you need.
 * Starts Loxone Config with a selected language.
+* **System tray icon** - right-click it for a simplified launcher listing all installed Config versions; selecting one starts it in the currently selected language, the same as **Start**. Double-click the icon to show the main window.
 * Checks the Loxone update feed for Test, Beta, or Release versions.
 * Downloads, extracts, and installs newer Loxone Config versions when available.
 * Supports optional one-click/silent Loxone Config installation.
@@ -37,7 +38,8 @@ The included diagnostic tools also provide quick access to commonly needed Loxon
 3. Eagle Diagnostics searches for installed Loxone Config versions automatically.
 4. Select the required Config version and language, then choose **Start**.
 5. Use **Rescan** after installing or removing a Loxone Config version.
-6. Choose a release channel and select **UpdateCheck** to check for a newer Loxone Config version.
+6. Alternatively, right-click the tray icon and pick a Config version to launch it directly.
+7. Choose a release channel and select **UpdateCheck** to check for a newer Loxone Config version.
 
 ## Loxone Config updates
 
